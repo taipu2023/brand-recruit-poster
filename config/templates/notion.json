@@ -1,0 +1,38 @@
+{
+  "id": "notion",
+  "name": "Notion 极简块",
+  "description": "白底 + 黑灰单色 + 1px 细线。数据库属性表、Callout、表格块等 Notion 原生语汇，结构即装饰。适合互联网、设计、咨询等偏好「工具感」的机构。",
+  "file": "assets/templates/notion.html",
+  "default_for": [],
+
+  "design_logic": [
+    "结构即装饰：属性表、Callout、表格块本身就是视觉元素",
+    "全页只有 1px 细线与浅灰底两种分隔手段",
+    "强调靠「加粗 + 浅灰底」而非彩色，只有 1 处低饱和绿做点缀",
+    "标题与正文同为无衬线，靠字重与字号拉层级"
+  ],
+
+  "tokens": {
+    "paper": "#FFFFFF",
+    "surface": "#F7F6F3",
+    "ink": "#37352F",
+    "ink_2": "#55534E",
+    "muted": "#9B9A97",
+    "line": "#E9E9E7",
+    "accent": "#0F7B6C",
+    "accent_soft": "#E7F1EF",
+    "bonus": "#37352F",
+    "bonus_soft": "#F1F1EF",
+    "warn": "#B03A2E",
+    "warn_soft": "#FBECEA"
+  },
+
+  "token_notes": {
+    "paper": "整页底色（纯白）",
+    "surface": "Callout / 表头 / 标签底色",
+    "line": "1px 细线，全页唯一的线",
+    "accent": "唯一彩色，只用于强调词与 Callout 图标",
+    "bonus": "加分项用主文字色（不加彩），靠 ✦ 标记区分",
+    "warn": "请勿投递文字色"
+  }
+}

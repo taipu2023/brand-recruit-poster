@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{{PAGE_TITLE}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700&display=swap">
+  <style>
+    /* ============================================================
+       模板：HBR 商业评论
+       设计逻辑：刊头双线定调，全页靠线规分区不用色块；
+       重衬线标题 / 斜体衬线导语 / 无衬线正文三种角色分明；
+       双栏之间用竖栏线；全页只有黑与红，红只给序号、强调词、警示。
+       ============================================================ */
+    :root {
+      --paper:       {{T_PAPER}};
+      --surface:     {{T_SURFACE}};
+      --ink:         {{T_INK}};
+      --ink-2:       {{T_INK_2}};
+      --muted:       {{T_MUTED}};
+      --line:        {{T_LINE}};
+      --accent:      {{T_ACCENT}};
+      --accent-soft: {{T_ACCENT_SOFT}};
+      --bonus:       {{T_BONUS}};
+      --bonus-soft:  {{T_BONUS_SOFT}};
+      --warn:        {{T_WARN}};
+      --warn-soft:   {{T_WARN_SOFT}};
+
+      --fit: {{FIT}};
+      --u: calc(1px * var(--fit, 1));
+
+      --serif-zh: "Noto Serif SC", "Songti SC", serif;
+      --serif-en: "Playfair Display", Georgia, serif;
+      --sans:     "Inter", "Noto Sans SC", "PingFang SC", sans-serif;
+    }
+    *,*::before,*::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: #E2E0DC; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    .poster {
+      width: 1080px; min-height: {{POSTER_MIN_H}};
+      background: var(--paper); color: var(--ink); overflow: hidden;
+    }
+    .content {
+      padding: 56px 72px 52px; min-height: {{POSTER_MIN_H}};
+      display: flex; flex-direction: column;
+    }
+
+    /* ---- 刊头：粗线 + 细线 ---- */
+    .masthead { border-top: 6px solid var(--ink); padding-top: calc(22 * var(--u)); }
+    .header {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding-bottom: calc(18 * var(--u)); border-bottom: 1px solid var(--ink);
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    /* logo 槽位：只约束最大尺寸 + 与文字对齐，不裁切、不拉伸、不加圆角 */
+    .brand-logo {
+      display: block; flex: 0 0 auto;
+      width: auto; height: auto;
+      max-width: calc(200 * var(--u)); max-height: calc(46 * var(--u));
+    }
+    .brand-monogram {
+      width: 46px; height: 46px; background: var(--ink); color: var(--paper);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--serif-zh); font-weight: 900; font-size: calc(22 * var(--u)); flex: 0 0 auto;
+    }
+    .brand-name {
+      font-family: var(--serif-zh); font-weight: 900; font-size: calc(24 * var(--u));
+      letter-spacing: .14em; text-transform: uppercase; color: var(--ink); line-height: 1.2;
+    }
+    .brand-en {
+      font-family: var(--serif-en); font-style: italic; font-size: calc(13 * var(--u));
+      letter-spacing: .16em; color: var(--muted); text-transform: uppercase; margin-top: 4px;
+    }
+    .header-tag {
+      font-size: calc(12 * var(--u)); font-weight: 700; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--accent);
+    }
+
+    /* ---- 标题区 ---- */
+    .job-header { margin-top: calc(46 * var(--u)); }
+    .job-meta {
+      font-size: calc(13 * var(--u)); font-weight: 700; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--accent);
+      display: flex; gap: calc(14 * var(--u)); flex-wrap: wrap;
+    }
+    .job-meta .sep { color: var(--line); }
+    .job-title {
+      font-family: var(--serif-zh); font-weight: 900; font-size: calc(84 * var(--u));
+      line-height: 1.08; letter-spacing: -.005em; margin: calc(20 * var(--u)) 0 0; color: var(--ink);
+    }
+    .job-title .highlight { color: var(--accent); }
+    .job-subtitle {
+      font-family: var(--serif-en); font-style: italic; font-size: calc(30 * var(--u));
+      line-height: 1.4; color: var(--ink-2); margin: calc(20 * var(--u)) 0 0;
+      max-width: 880px;
+    }
+    /* 导语引文：上下细线 + 红色竖线 */
+    .job-hook {
+      margin-top: calc(32 * var(--u));
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      padding: calc(22 * var(--u)) 0 calc(22 * var(--u)) calc(26 * var(--u));
+      border-left: 4px solid var(--accent);
+      font-family: var(--serif-zh); font-weight: 500; font-size: calc(21 * var(--u));
+      line-height: 1.6; color: var(--ink);
+    }
+    .job-hook strong { color: var(--accent); font-weight: 700; }
+
+    /* ---- 主体：带竖栏线的双栏 ---- */
+    .body {
+      margin-top: calc(40 * var(--u));
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .col { padding-right: 40px; }
+    .col + .col { padding-right: 0; padding-left: 40px; border-left: 1px solid var(--line); }
+    .col.col-full { grid-column: 1 / -1; padding-right: 0; border-left: none; }
+    .section-label {
+      display: flex; align-items: baseline; gap: calc(12 * var(--u));
+      border-top: 2px solid var(--ink); padding-top: calc(12 * var(--u));
+      margin: 0 0 calc(24 * var(--u));
+    }
+    .section-label .num {
+      font-family: var(--serif-en); font-style: italic; font-weight: 700;
+      font-size: calc(22 * var(--u)); color: var(--accent);
+    }
+    .section-label .txt {
+      font-size: calc(12 * var(--u)); font-weight: 700; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--ink);
+    }
+
+    .duty-list, .req-list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: calc(20 * var(--u));
+    }
+    .duty-key {
+      display: block; font-family: var(--serif-zh); font-weight: 700;
+      font-size: calc(20 * var(--u)); color: var(--ink); margin-bottom: 4px;
+    }
+    .duty-desc, .req-list li { font-size: calc(17 * var(--u)); line-height: 1.6; color: var(--ink-2); }
+    .req-list li { display: flex; gap: calc(12 * var(--u)); }
+    .req-num {
+      font-family: var(--serif-en); font-style: italic; font-weight: 700;
+      font-size: calc(18 * var(--u)); color: var(--accent); flex: 0 0 auto; min-width: 20px;
+    }
+    .req-list strong { color: var(--ink); font-weight: 700; }
+
+    /* ---- 亮点三栏：粗线表格 ---- */
+    .salary-block {
+      margin-top: calc(40 * var(--u));
+      border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink);
+      display: grid;
+    }
+    .salary-item { padding: calc(24 * var(--u)) calc(28 * var(--u)); }
+    .salary-item + .salary-item { border-left: 1px solid var(--line); }
+    .salary-label {
+      font-size: calc(11 * var(--u)); font-weight: 700; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .salary-value {
+      font-family: var(--serif-zh); font-weight: 900; font-size: calc(42 * var(--u));
+      color: var(--ink); line-height: 1.2; margin-top: calc(10 * var(--u));
+    }
+    .salary-value .unit {
+      font-family: var(--serif-en); font-size: calc(18 * var(--u)); font-weight: 400; color: var(--ink-2);
+    }
+    .salary-detail { font-size: calc(14 * var(--u)); color: var(--muted); margin-top: calc(6 * var(--u)); }
+
+    /* ---- 加分项 / 请勿投递：只靠线规 ---- */
+    .bonus-block, .warn-block { margin-top: calc(34 * var(--u)); }
+    .warn-block { border-top: 2px solid var(--accent); padding-top: calc(16 * var(--u)); }
+    .bonus-block .section-label, .warn-block .section-label { border-top: none; padding-top: 0; }
+    .warn-block .section-label .num, .warn-block .section-label .txt { color: var(--accent); }
+    .bonus-grid, .warn-list {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; gap: calc(10 * var(--u)) calc(32 * var(--u));
+    }
+    .bonus-grid { grid-template-columns: 1fr 1fr; }
+    .warn-list { grid-template-columns: 1fr 1fr 1fr; }
+    .bonus-grid li, .warn-list li {
+      font-size: calc(16 * var(--u)); line-height: 1.5; color: var(--ink-2);
+      display: flex; gap: calc(10 * var(--u));
+    }
+    .bonus-grid li .mark { color: var(--bonus); flex: 0 0 auto; font-size: calc(13 * var(--u)); }
+    .warn-list li .mark { color: var(--warn); flex: 0 0 auto; font-weight: 700; }
+    .bonus-grid strong { color: var(--ink); font-weight: 700; }
+    .warn-list strong { color: var(--warn); font-weight: 700; }
+
+    /* ---- 底部：双线收尾 ---- */
+    .footer-rule {
+      margin-top: auto; border-top: 2px solid var(--ink); height: calc(4 * var(--u));
+      border-bottom: 1px solid var(--ink); box-sizing: content-box;
+    }
+    .footer {
+      padding-top: calc(20 * var(--u));
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+      position: relative;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+    .footer-tagline {
+      font-family: var(--serif-zh); font-weight: 700; font-size: calc(21 * var(--u));
+      color: var(--ink); line-height: 1.45;
+    }
+    .footer-slogan {
+      font-size: calc(13 * var(--u)); color: var(--muted); letter-spacing: .06em; line-height: 1.5;
+    }
+    .footer-cta { display: flex; align-items: center; gap: calc(20 * var(--u)); flex: 0 0 auto; }
+    .cta-qr { width: 144px; height: 144px; border: 1px solid var(--ink); padding: 6px; background: #fff; flex: 0 0 auto; }
+    .cta-qr img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .cta-text-block { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+    .cta-text {
+      font-family: var(--serif-zh); font-weight: 900; font-size: calc(23 * var(--u));
+      color: var(--accent); margin: 0; line-height: 1.3;
+    }
+    .cta-sub { font-size: calc(15 * var(--u)); color: var(--ink-2); margin: 0; line-height: 1.5; }
+    .cta-contact { font-size: calc(12 * var(--u)); letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+    .cta-contact .id { color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="poster" id="{{POSTER_ID}}">
+      <div class="content">
+        <div class="masthead">
+          <div class="header">
+            <div class="brand">
+              {{LOGO_BLOCK}}
+              <div class="brand-text">
+                <div class="brand-name">{{BRAND_NAME}}</div>
+                {{BRAND_SUB_BLOCK}}
+              </div>
+            </div>
+            {{HEADER_TAG_BLOCK}}
+          </div>
+        </div>
+
+        <div class="job-header">
+          {{JOB_META_BLOCK}}
+          <h1 class="job-title">{{JOB_TITLE_HTML}}</h1>
+          {{JOB_SUBTITLE_BLOCK}}
+          {{JOB_HOOK_BLOCK}}
+        </div>
+
+        {{BODY_BLOCK}}
+
+        <div class="footer-rule"></div>
+        <div class="footer">
+          <div class="footer-left">
+            {{FOOT_TAGLINE_BLOCK}}
+            {{FOOT_SLOGAN_BLOCK}}
+          </div>
+          {{CTA_BLOCK}}
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

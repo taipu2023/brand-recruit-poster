@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    /* ------------------------------------------------------------------
+       配色全部来自 config/themes/*.json 的 poster 段（由脚本注入）。
+       不要在这里写死颜色——换主题只改配置。
+       ------------------------------------------------------------------ */
+    :root {
+      --brand-deep:  {{P_BRAND_DEEP}};
+      --brand:       {{P_BRAND}};
+      --brand-light: {{P_BRAND_LIGHT}};
+      --brand-soft:  {{P_BRAND_SOFT}};
+      --brand-bg:    {{P_BRAND_BG}};
+      --paper:       {{P_PAPER}};
+      --ink:         {{P_INK}};
+      --ink-2:       {{P_INK_2}};
+      --muted:       {{P_MUTED}};
+      --line:        rgba({{P_LINE_RGB}},.10);
+      --line-brand:  rgba({{P_BRAND_LINE_RGB}},.15);
+      --gold:        {{P_GOLD}};
+      --gold-soft:   {{P_GOLD_SOFT}};
+      --warn:        {{P_WARN}};
+      --warn-bg:     {{P_WARN_BG}};
+
+      --serif-zh: "Noto Serif SC", "Songti SC", serif;
+      --serif-en: "Playfair Display", Georgia, serif;
+      --sans-zh:  "Noto Sans SC", "PingFang SC", sans-serif;
+      --mono:     "IBM Plex Mono", monospace;
+    }
+    *,*::before,*::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #E8E4DE;
+      display: flex; justify-content: center;
+      font-family: var(--sans-zh);
+      -webkit-font-smoothing: antialiased;
+    }
+    .poster {
+      position: relative; width: 1080px; height: 1440px;
+      background: var(--paper); color: var(--ink);
+      overflow: hidden; isolation: isolate;
+    }
+    .content {
+      position: relative; width: 100%; height: 100%;
+      padding: 60px 76px 52px;
+      display: grid; grid-template-rows: auto auto 1fr auto; gap: 0;
+    }
+
+    /* ---- 品牌区 ---- */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 24px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+    .brand-monogram {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--brand-deep); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--serif-zh); font-weight: 700; font-size: 22px;
+      letter-spacing: 0; flex: 0 0 auto;
+    }
+    .brand-text { line-height: 1.25; }
+    .brand-name {
+      font-family: var(--serif-zh); font-weight: 700; font-size: 21px;
+      letter-spacing: .1em; color: var(--brand-deep);
+    }
+    .brand-en {
+      font-family: var(--serif-en); font-style: italic; font-size: 12px;
+      letter-spacing: .22em; color: var(--muted); text-transform: uppercase;
+    }
+    .header-tag {
+      font-family: var(--mono); font-size: 13px; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--brand);
+      padding: 5px 14px; border: 1px solid var(--line-brand); border-radius: 2px;
+    }
+
+    /* ---- 岗位标题区 ---- */
+    .job-header {
+      padding: 32px 0 28px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .job-meta {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 14px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--brand);
+    }
+    .job-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--brand); }
+    .job-title {
+      font-family: var(--serif-zh); font-weight: 700; font-size: 72px;
+      line-height: 1.06; letter-spacing: .02em; color: var(--ink); margin: 0;
+    }
+    .job-title .highlight { color: var(--brand-deep); }
+    .job-subtitle {
+      font-family: var(--serif-en); font-style: italic; font-size: 27px;
+      line-height: 1.35; color: var(--muted); margin: 0;
+    }
+    .job-hook {
+      font-family: var(--serif-zh); font-weight: 500; font-size: 20px;
+      line-height: 1.55; color: var(--ink-2); margin: 4px 0 0;
+      padding: 14px 22px; background: var(--brand-soft);
+      border-left: 3px solid var(--brand); border-radius: 0 4px 4px 0;
+    }
+    .job-hook strong { color: var(--brand-deep); }
+
+    /* ---- 主体 ---- */
+    .body {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+      padding-top: 4px; align-content: start;
+    }
+    .body .col-full { grid-column: 1 / -1; }
+    .section-label {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 13px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--brand); margin: 0 0 16px;
+    }
+    .section-label::before { content: ''; width: 18px; height: 1px; background: var(--brand); }
+    .section-label .num {
+      font-family: var(--serif-en); font-style: italic; font-weight: 700;
+      font-size: 18px; color: var(--brand-deep);
+    }
+
+    /* 职责：关键词 + 简述 */
+    .duty-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+    .duty-list li {
+      font-family: var(--sans-zh); font-size: 17px; line-height: 1.55;
+      color: var(--ink-2); padding-left: 0; position: relative;
+    }
+    .duty-key {
+      display: block;
+      font-family: var(--serif-zh); font-weight: 700; font-size: 19px;
+      color: var(--brand-deep); margin-bottom: 2px;
+    }
+    .duty-desc { color: var(--ink-2); }
+
+    /* 要求：编号 + 精简 */
+    .req-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: req-counter; }
+    .req-list li {
+      font-family: var(--sans-zh); font-weight: 400; font-size: 17px;
+      line-height: 1.55; color: var(--ink-2); padding-left: 26px; position: relative;
+    }
+    .req-list li::before {
+      content: counter(req-counter); counter-increment: req-counter;
+      position: absolute; left: 0; top: 1px;
+      font-family: var(--serif-en); font-style: italic; font-weight: 700;
+      font-size: 17px; color: var(--brand);
+    }
+    .req-list li strong { color: var(--brand-deep); font-weight: 600; }
+
+    /* 亮点三栏（原「薪资三栏」，可开关、可改名） */
+    .salary-block {
+      grid-column: 1 / -1;
+      display: grid; gap: 0;
+      margin-top: 4px; padding: 24px 0;
+      background: var(--brand-bg); border-radius: 8px;
+      border: 1px solid var(--line-brand);
+    }
+    .salary-item {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 0 28px; text-align: center;
+    }
+    .salary-item:not(:last-child) { border-right: 1px solid var(--line-brand); }
+    .salary-label {
+      font-family: var(--mono); font-size: 12px; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .salary-value {
+      font-family: var(--serif-zh); font-weight: 700; font-size: 30px;
+      color: var(--brand-deep); line-height: 1.2;
+    }
+    .salary-value .unit { font-size: 16px; font-weight: 400; color: var(--ink-2); }
+    .salary-detail {
+      font-family: var(--sans-zh); font-size: 14px; color: var(--muted); line-height: 1.4;
+    }
+
+    /* 加分项 */
+    .bonus-block {
+      grid-column: 1 / -1; margin-top: 4px;
+      padding: 20px 24px; background: var(--gold-soft);
+      border: 1px solid rgba(184,134,11,.18); border-radius: 6px;
+    }
+    .bonus-label {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 13px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--gold); margin: 0 0 12px;
+    }
+    .bonus-label::before { content: ''; width: 18px; height: 1px; background: var(--gold); }
+    .bonus-label .num {
+      font-family: var(--serif-en); font-style: italic; font-weight: 700;
+      font-size: 18px; color: var(--gold);
+    }
+    .bonus-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px;
+      list-style: none; padding: 0; margin: 0;
+    }
+    .bonus-grid li {
+      font-family: var(--sans-zh); font-size: 16px; line-height: 1.45;
+      color: var(--ink-2); padding-left: 22px; position: relative;
+    }
+    .bonus-grid li::before {
+      content: '★'; position: absolute; left: 0; top: 0;
+      font-size: 14px; color: var(--gold);
+    }
+    .bonus-grid li strong { color: var(--gold); font-weight: 600; }
+
+    /* 请勿投递 */
+    .warn-block {
+      grid-column: 1 / -1; margin-top: 4px;
+      padding: 16px 24px; background: var(--warn-bg);
+      border-left: 3px solid var(--warn); border-radius: 0 4px 4px 0;
+    }
+    .warn-label {
+      font-family: var(--mono); font-size: 13px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--warn); margin: 0 0 8px;
+    }
+    .warn-list {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px 20px;
+      list-style: none; padding: 0; margin: 0;
+    }
+    .warn-list li {
+      font-family: var(--sans-zh); font-size: 15px; line-height: 1.4;
+      color: var(--ink-2); padding-left: 20px; position: relative;
+    }
+    .warn-list li::before {
+      content: '✕'; position: absolute; left: 0; top: 0;
+      font-size: 13px; color: var(--warn); font-weight: 700;
+    }
+    .warn-list li strong { color: var(--warn); font-weight: 600; }
+
+    /* 底部 */
+    .footer {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding-top: 24px; border-top: 1px solid var(--line);
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 6px; }
+    .footer-tagline {
+      font-family: var(--serif-zh); font-weight: 500; font-size: 19px;
+      color: var(--brand-deep); line-height: 1.4;
+    }
+    .footer-slogan { font-family: var(--sans-zh); font-size: 14px; color: var(--muted); }
+    .footer-cta {
+      text-align: right;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .cta-qr {
+      width: 144px; height: 144px;
+      border: 1px solid var(--line-brand);
+      border-radius: 4px;
+      padding: 4px;
+      background: #fff;
+      flex: 0 0 auto;
+    }
+    .cta-qr img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .cta-text-block { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .cta-text {
+      font-family: var(--serif-zh); font-weight: 700; font-size: 22px;
+      color: var(--brand-deep); margin: 0;
+      line-height: 1.3;
+    }
+    .cta-sub {
+      font-family: var(--sans-zh); font-size: 15px; color: var(--ink-2); margin: 0;
+      line-height: 1.4;
+    }
+    .cta-contact {
+      font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--muted);
+    }
+    .cta-contact .id { color: var(--brand); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="poster" id="{{JOB_ID}}">
+      <div class="content">
+
+        <!-- 品牌区 -->
+        <div class="header">
+          <div class="brand">
+            {{LOGO_BLOCK}}
+            <div class="brand-text">
+              <div class="brand-name">{{BRAND_NAME}}</div>
+              {{BRAND_SUB_BLOCK}}
+            </div>
+          </div>
+          {{HEADER_TAG_BLOCK}}
+        </div>
+
+        <!-- 标题区 -->
+        <div class="job-header">
+          {{JOB_META_BLOCK}}
+          <h1 class="job-title">{{JOB_TITLE_HTML}}</h1>
+          {{JOB_SUBTITLE_BLOCK}}
+          {{JOB_HOOK_BLOCK}}
+        </div>
+
+        <!-- 主体（职责 / 要求 / 亮点三栏 / 加分项 / 请勿投递，均可开关） -->
+        {{BODY_BLOCK}}
+
+        <!-- 底部 -->
+        <div class="footer">
+          <div class="footer-left">
+            {{FOOT_TAGLINE_BLOCK}}
+            {{FOOT_SLOGAN_BLOCK}}
+          </div>
+          {{CTA_BLOCK}}
+        </div>
+
+      </div>
+    </section>
+  </main>
+</body>
+</html>

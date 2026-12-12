@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{{PAGE_TITLE}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+    /* ============================================================
+       模板：Notion 极简块
+       设计逻辑：结构即装饰——属性表、Callout、表格块本身就是视觉元素；
+       全页只有 1px 细线与浅灰底两种分隔手段；强调靠「加粗 + 浅灰底」，
+       只有 1 处低饱和绿做点缀。无衬线贯穿全页。
+       ============================================================ */
+    :root {
+      --paper:       {{T_PAPER}};
+      --surface:     {{T_SURFACE}};
+      --ink:         {{T_INK}};
+      --ink-2:       {{T_INK_2}};
+      --muted:       {{T_MUTED}};
+      --line:        {{T_LINE}};
+      --accent:      {{T_ACCENT}};
+      --accent-soft: {{T_ACCENT_SOFT}};
+      --bonus:       {{T_BONUS}};
+      --bonus-soft:  {{T_BONUS_SOFT}};
+      --warn:        {{T_WARN}};
+      --warn-soft:   {{T_WARN_SOFT}};
+
+      --fit: {{FIT}};
+      --u: calc(1px * var(--fit, 1));
+
+      --sans: "Inter", "Noto Sans SC", "PingFang SC", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    *,*::before,*::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: #EBEAE6; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    .poster {
+      width: 1080px; min-height: {{POSTER_MIN_H}};
+      background: var(--paper); color: var(--ink); overflow: hidden;
+    }
+    .content { padding: 64px 72px 56px; min-height: {{POSTER_MIN_H}}; display: flex; flex-direction: column; }
+
+    /* ---- 页面头部：page icon + title ---- */
+    .header { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    /* logo 槽位：只约束最大尺寸 + 与文字对齐，不裁切、不拉伸、不加圆角 */
+    .brand-logo {
+      display: block; flex: 0 0 auto;
+      width: auto; height: auto;
+      max-width: calc(200 * var(--u)); max-height: calc(44 * var(--u));
+    }
+    .brand-monogram {
+      width: 44px; height: 44px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--line);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: calc(20 * var(--u)); color: var(--ink); flex: 0 0 auto;
+    }
+    .brand-name { font-weight: 700; font-size: calc(20 * var(--u)); color: var(--ink); line-height: 1.3; }
+    .brand-en {
+      font-size: calc(12 * var(--u)); color: var(--muted); letter-spacing: .06em; margin-top: 2px;
+    }
+    .header-tag {
+      font-family: var(--mono); font-size: calc(12 * var(--u)); letter-spacing: .08em;
+      color: var(--ink-2); background: var(--surface);
+      border: 1px solid var(--line); border-radius: 6px;
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+    }
+
+    /* ---- 页面标题 ---- */
+    .job-header { margin-top: calc(44 * var(--u)); }
+    .job-title {
+      font-weight: 700; font-size: calc(68 * var(--u)); line-height: 1.16;
+      letter-spacing: -.01em; margin: 0; color: var(--ink);
+    }
+    .job-title .highlight {
+      color: var(--accent);
+      background: var(--accent-soft); border-radius: 6px;
+      padding: 0 calc(8 * var(--u)); margin: 0 calc(2 * var(--u));
+    }
+    .job-subtitle {
+      font-size: calc(19 * var(--u)); line-height: 1.5; color: var(--muted);
+      margin: calc(14 * var(--u)) 0 0;
+    }
+
+    /* ---- 属性表（Notion database properties）---- */
+    .job-meta {
+      margin-top: calc(26 * var(--u));
+      border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    }
+    .prop-row {
+      display: grid; grid-template-columns: 168px 1fr; align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .prop-row:last-child { border-bottom: none; }
+    .prop-key {
+      font-size: calc(14 * var(--u)); color: var(--muted);
+      padding: calc(12 * var(--u)) calc(18 * var(--u));
+      border-right: 1px solid var(--line); background: var(--paper);
+    }
+    .prop-val {
+      font-size: calc(15 * var(--u)); color: var(--ink); font-weight: 500;
+      padding: calc(12 * var(--u)) calc(18 * var(--u));
+      display: flex; gap: calc(8 * var(--u)); flex-wrap: wrap;
+    }
+    .prop-chip {
+      background: var(--surface); border-radius: 5px;
+      padding: calc(3 * var(--u)) calc(10 * var(--u)); font-size: calc(14 * var(--u));
+    }
+
+    /* ---- Callout ---- */
+    .job-hook {
+      margin-top: calc(22 * var(--u));
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: calc(18 * var(--u)) calc(22 * var(--u));
+      font-size: calc(18 * var(--u)); line-height: 1.65; color: var(--ink-2);
+      display: flex; gap: calc(14 * var(--u)); align-items: flex-start;
+    }
+    .job-hook .icon {
+      width: calc(26 * var(--u)); height: calc(26 * var(--u)); border-radius: 6px;
+      background: var(--accent-soft); color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: calc(15 * var(--u)); font-weight: 700; flex: 0 0 auto;
+    }
+    .job-hook strong { color: var(--ink); font-weight: 700; }
+
+    /* ---- 主体：Heading + 块 ---- */
+    .body { margin-top: calc(36 * var(--u)); display: flex; flex-direction: column; gap: calc(34 * var(--u)); }
+    .section-label {
+      display: flex; align-items: center; gap: calc(10 * var(--u));
+      font-size: calc(22 * var(--u)); font-weight: 700; color: var(--ink);
+      margin: 0 0 calc(16 * var(--u));
+    }
+    .section-label .num {
+      font-family: var(--mono); font-size: calc(13 * var(--u)); font-weight: 500;
+      color: var(--muted); background: var(--surface); border-radius: 5px;
+      padding: calc(3 * var(--u)) calc(8 * var(--u));
+    }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+    .duty-list, .req-list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: calc(14 * var(--u));
+    }
+    .duty-list li { display: flex; gap: calc(10 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.6; color: var(--ink-2); }
+    .duty-list li .mark { color: var(--muted); flex: 0 0 auto; }
+    .duty-key { font-weight: 700; color: var(--ink); margin-right: 6px; }
+    .req-list li { display: flex; gap: calc(10 * var(--u)); font-size: calc(16 * var(--u)); line-height: 1.6; color: var(--ink-2); }
+    .req-num { font-family: var(--mono); font-size: calc(14 * var(--u)); color: var(--muted); flex: 0 0 auto; min-width: 20px; }
+    .req-list strong { color: var(--ink); font-weight: 700; }
+
+    /* ---- 表格块（亮点三栏）---- */
+    .salary-block { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .salary-row { display: grid; }
+    .salary-cell { padding: calc(14 * var(--u)) calc(18 * var(--u)); border-bottom: 1px solid var(--line); }
+    .salary-cell.head {
+      background: var(--surface); font-size: calc(13 * var(--u)); color: var(--muted);
+      font-weight: 500; letter-spacing: .04em;
+    }
+    .salary-row:last-child .salary-cell { border-bottom: none; }
+    .salary-cell + .salary-cell { border-left: 1px solid var(--line); }
+    .salary-value { font-weight: 700; font-size: calc(26 * var(--u)); color: var(--ink); line-height: 1.3; }
+    .salary-value .unit { font-size: calc(15 * var(--u)); font-weight: 500; color: var(--ink-2); }
+    .salary-detail { font-size: calc(13 * var(--u)); color: var(--muted); margin-top: 2px; }
+
+    /* ---- 加分项 / 请勿投递：块 ---- */
+    .bonus-block, .warn-block {
+      border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+    }
+    .block-head {
+      background: var(--surface); border-bottom: 1px solid var(--line);
+      padding: calc(11 * var(--u)) calc(18 * var(--u));
+      font-size: calc(14 * var(--u)); font-weight: 700; color: var(--ink);
+      display: flex; align-items: center; gap: calc(8 * var(--u));
+    }
+    .block-head .num {
+      font-family: var(--mono); font-size: calc(12 * var(--u)); font-weight: 500; color: var(--muted);
+    }
+    .warn-block .block-head { background: var(--warn-soft); color: var(--warn); }
+    .warn-block .block-head .num { color: var(--warn); }
+    .block-body { padding: calc(16 * var(--u)) calc(18 * var(--u)); }
+    .bonus-grid, .warn-list {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; gap: calc(10 * var(--u)) calc(28 * var(--u));
+    }
+    .bonus-grid { grid-template-columns: 1fr 1fr; }
+    .warn-list { grid-template-columns: 1fr 1fr 1fr; }
+    .bonus-grid li, .warn-list li {
+      font-size: calc(15 * var(--u)); line-height: 1.5; color: var(--ink-2);
+      display: flex; gap: calc(8 * var(--u));
+    }
+    .bonus-grid li .mark { color: var(--bonus); flex: 0 0 auto; font-size: calc(13 * var(--u)); }
+    .warn-list li .mark { color: var(--warn); flex: 0 0 auto; font-weight: 700; }
+    .bonus-grid strong { color: var(--ink); font-weight: 700; }
+    .warn-list strong { color: var(--warn); font-weight: 700; }
+
+    /* ---- 底部 ---- */
+    .footer {
+      margin-top: auto; padding-top: calc(32 * var(--u));
+      border-top: 1px solid var(--line);
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
+    .footer-tagline { font-weight: 700; font-size: calc(19 * var(--u)); color: var(--ink); line-height: 1.45; }
+    .footer-slogan { font-size: calc(14 * var(--u)); color: var(--muted); line-height: 1.5; }
+    .footer-cta { display: flex; align-items: center; gap: calc(18 * var(--u)); flex: 0 0 auto; }
+    .cta-qr {
+      width: 140px; height: 140px; border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px; background: #fff; flex: 0 0 auto;
+    }
+    .cta-qr img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .cta-text-block { display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
+    .cta-text { font-weight: 700; font-size: calc(21 * var(--u)); color: var(--ink); margin: 0; line-height: 1.3; }
+    .cta-sub { font-size: calc(15 * var(--u)); color: var(--ink-2); margin: 0; line-height: 1.5; }
+    .cta-contact { font-family: var(--mono); font-size: calc(12 * var(--u)); color: var(--muted); }
+    .cta-contact .id { color: var(--accent); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="poster" id="{{POSTER_ID}}">
+      <div class="content">
+        <div class="header">
+          <div class="brand">
+            {{LOGO_BLOCK}}
+            <div class="brand-text">
+              <div class="brand-name">{{BRAND_NAME}}</div>
+              {{BRAND_SUB_BLOCK}}
+            </div>
+          </div>
+          {{HEADER_TAG_BLOCK}}
+        </div>
+
+        <div class="job-header">
+          <h1 class="job-title">{{JOB_TITLE_HTML}}</h1>
+          {{JOB_SUBTITLE_BLOCK}}
+          {{JOB_META_BLOCK}}
+          {{JOB_HOOK_BLOCK}}
+        </div>
+
+        {{BODY_BLOCK}}
+
+        <div class="footer">
+          <div class="footer-left">
+            {{FOOT_TAGLINE_BLOCK}}
+            {{FOOT_SLOGAN_BLOCK}}
+          </div>
+          {{CTA_BLOCK}}
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "hbr",
+  "name": "HBR 商业评论",
+  "description": "白底黑字 + 哈佛红 + 粗细线规。杂志式刊头、导语引文、带栏线的双栏正文、大号衬线数字。适合金融、咨询、制造等需要「权威专业」观感的机构。",
+  "file": "assets/templates/hbr.html",
+  "default_for": ["manufacturing", "new-energy"],
+
+  "design_logic": [
+    "刊头双线（粗 + 细）定调，全页靠线规分区，不用色块",
+    "标题用重衬线、导语用斜体衬线、正文用无衬线——三种字体角色分明",
+    "双栏之间用竖栏线，栏头用 2px 顶线",
+    "全页只有黑与红两个颜色，红只给序号、强调词、警示",
+    "数字用大号衬线，是版面里最重的元素"
+  ],
+
+  "tokens": {
+    "paper": "#FFFFFF",
+    "surface": "#F7F5F2",
+    "ink": "#111111",
+    "ink_2": "#333333",
+    "muted": "#6E6A64",
+    "line": "#D9D6D1",
+    "accent": "#A6192E",
+    "accent_soft": "#F7E9EB",
+    "bonus": "#111111",
+    "bonus_soft": "#F7F5F2",
+    "warn": "#A6192E",
+    "warn_soft": "#FFFFFF"
+  },
+
+  "token_notes": {
+    "paper": "整页底色（纯白）",
+    "line": "细线规；粗线规直接用 ink",
+    "accent": "哈佛红：序号、强调词、警示、栏头数字",
+    "bonus": "加分项用黑色 ✦，靠标记形状而非颜色区分",
+    "warn_soft": "请勿投递不铺底色，只用红线 + 红字"
+  }
+}

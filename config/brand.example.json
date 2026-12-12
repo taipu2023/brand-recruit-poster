@@ -1,0 +1,66 @@
+{
+  "_meta": {
+    "description": "品牌配置。复制为 brand.json 后按需修改。brand.json 已在 .gitignore 中，不会误入库。",
+    "shared_path": "~/.workbuddy/brand-cards/brand.json",
+    "note": "brand-daily-card 与 brand-recruit-poster 共用同一份配置，配一次两边生效。带 ★ 的字段仅招聘海报使用，日签会忽略。"
+  },
+  "brand": {
+    "name_zh": "示例机构",
+    "name_en": "EXAMPLE",
+    "display": "示例机构 · EXAMPLE",
+    "sub": "Your Positioning Line",
+    "slogan": "示例机构 · 行业猎聘专家 · 细分领域 A / B / C",
+    "logo": {
+      "mode": "monogram",
+      "path": "",
+      "monogram": "示"
+    },
+    "contact": {
+      "caption": "扫码 · 每日一签",
+      "qr": {
+        "enabled": false,
+        "path": ""
+      },
+      "items": [
+        {
+          "type": "wechat",
+          "label": "微信",
+          "value": "your-wechat-id"
+        }
+      ],
+      "cta_text": "欢迎加微沟通",
+      "cta_sub": [
+        "实时获取新岗位",
+        "HR 1对1对接"
+      ]
+    },
+    "signature": "",
+    "template": "claude",
+    "template_colors": {}
+  },
+  "industry": "new-energy",
+  "tagline": {
+    "current": "在这里，写下你的机构主张",
+    "style_rules": [],
+    "history": []
+  },
+  "_schema": {
+    "logo.mode": "image（图片 logo，需填 path）| monogram（无 logo 时自动生成首字徽章，需填 monogram 单字）| text（纯文字，不显示徽章）",
+    "logo.path": "logo 图片路径，相对 skill 根目录或 ~/.workbuddy/brand-cards/。mode=image 时必填。支持 PNG / SVG / JPG / WebP，透明底 PNG 最佳",
+    "logo.monogram": "mode=monogram 时显示的单字，通常取机构名首字",
+    "logo.max_width": "可选。覆盖模板默认限宽（px）。一般不用填",
+    "logo.max_height": "可选。覆盖模板默认限高（px）。一般不用填",
+    "slogan": "★ 海报底部第二行小字（机构定位 + 业务范围）。留空则回退到 sub",
+    "contact.caption": "日签用：联系方式上方的一行小字。留空则不渲染",
+    "contact.qr.enabled": "true 时渲染二维码图片；false 时只渲染文本联系方式",
+    "contact.qr.path": "相对 skill 根目录的路径，如 assets/qr.png。enabled=true 时必填",
+    "contact.items[].type": "wechat | phone | email | website | other，仅用于文本展示",
+    "contact.cta_text": "★ 海报右下角主行动号召（如「欢迎加微沟通」）。建议 ≤12 字，留空则不渲染该行",
+    "contact.cta_sub": "★ 海报右下角补充说明，数组每项一行，建议 ≤2 行、每行 ≤14 字",
+    "signature": "署名，拼接在底部 slogan 之后。留空则不渲染",
+    "tagline.style_rules": "【只追加，永不覆盖】用户确认过的风格规则。每条记录：{ date, feedback（用户反馈原文）, rule（提炼后的规则）, example（确认后的范例）, constraints（可选） }。校验时这些规则是 error 级（阻断），默认规则只是 warning 级（提示）",
+    "tagline.history": "【只追加，永不删除】被替换掉的旧宣传语。记录：{ date, text, reason }",
+    "template": "★ 海报模板：claude（暖纸色块）/ notion（极简块）/ hbr（商业评论线规）。三者是独立结构，不是配色变体。也可在单个 job 里用 template 字段覆盖。旧配置里的 theme 字段（dune/steel/clinical）会自动回落到 legacy-dune 模板。",
+    "template_colors": "★ 覆盖模板配色，按需填部分键即可（未填的键沿用模板）。可用键：paper / surface / ink / ink_2 / muted / line / accent / accent_soft / bonus / bonus_soft / warn / warn_soft"
+  }
+}

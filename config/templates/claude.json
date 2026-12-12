@@ -1,0 +1,38 @@
+{
+  "id": "claude",
+  "name": "Claude 暖纸",
+  "description": "米白纸面 + 陶土橙强调 + 大留白。靠色块与间距分区，几乎不用线条。适合通用、医疗、专业服务等需要「温和可信」观感的机构。",
+  "file": "assets/templates/claude.html",
+  "default_for": ["general", "medical"],
+
+  "design_logic": [
+    "分区靠「纸 / 面」两级底色差，不靠分隔线",
+    "所有容器大圆角（20-24px），无硬边",
+    "强调色只出现在：数字、关键词、强调词三处",
+    "标题用衬线，正文用无衬线，层级靠字号不靠粗细堆叠"
+  ],
+
+  "tokens": {
+    "paper": "#FAF9F5",
+    "surface": "#F0EEE6",
+    "ink": "#1F1E1D",
+    "ink_2": "#3D3D3A",
+    "muted": "#73726C",
+    "line": "rgba(31,30,29,.10)",
+    "accent": "#C6613F",
+    "accent_soft": "#F5E6DE",
+    "bonus": "#5E6B4F",
+    "bonus_soft": "#E9EBE2",
+    "warn": "#9A3B26",
+    "warn_soft": "#F6E4DF"
+  },
+
+  "token_notes": {
+    "paper": "整页底色",
+    "surface": "卡片 / 区块底色（比 paper 略深，形成分区）",
+    "accent": "唯一强调色：强调词、数字、序号、行动号召",
+    "accent_soft": "强调色的浅底（标签、hook 图标）",
+    "bonus": "加分项标记色（与 accent 区分的第二色）",
+    "warn": "请勿投递标记色"
+  }
+}

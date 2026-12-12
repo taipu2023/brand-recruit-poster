@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{{PAGE_TITLE}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    /* ============================================================
+       模板：Claude 暖纸
+       设计逻辑：靠「纸 / 面」两级底色差分区，几乎不用线条；
+       所有容器大圆角无硬边；强调色只出现在数字、关键词、强调词。
+       配色来自 config/templates/claude.json 的 tokens（脚本注入）。
+       ============================================================ */
+    :root {
+      --paper:       {{T_PAPER}};
+      --surface:     {{T_SURFACE}};
+      --ink:         {{T_INK}};
+      --ink-2:       {{T_INK_2}};
+      --muted:       {{T_MUTED}};
+      --line:        {{T_LINE}};
+      --accent:      {{T_ACCENT}};
+      --accent-soft: {{T_ACCENT_SOFT}};
+      --bonus:       {{T_BONUS}};
+      --bonus-soft:  {{T_BONUS_SOFT}};
+      --warn:        {{T_WARN}};
+      --warn-soft:   {{T_WARN_SOFT}};
+
+      /* 自动排版：--fit 由脚本按实测内容高度注入（1 = 不压缩） */
+      --fit: {{FIT}};
+      --u: calc(1px * var(--fit, 1));
+
+      --serif-zh: "Noto Serif SC", "Songti SC", serif;
+      --serif-en: "Newsreader", Georgia, serif;
+      --sans:     "Inter", "Noto Sans SC", "PingFang SC", sans-serif;
+    }
+    *,*::before,*::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #E4E1D9;
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .poster {
+      width: 1080px; min-height: {{POSTER_MIN_H}};
+      background: var(--paper); color: var(--ink);
+      overflow: hidden; position: relative;
+    }
+    .content {
+      padding: 72px 76px 64px;
+      display: flex; flex-direction: column;
+      min-height: {{POSTER_MIN_H}};
+    }
+
+    /* ---- 头部：无分隔线，靠留白 ---- */
+    .header { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    /* logo 槽位：只约束最大尺寸 + 与文字对齐，不裁切、不拉伸、不加圆角。
+       任何比例的 logo（方 / 圆 / 横版 / 竖版）都原样等比缩放。
+       对齐：.brand 是 flex + align-items:center → logo 与文字块垂直居中。 */
+    .brand-logo {
+      display: block; flex: 0 0 auto;
+      width: auto; height: auto;
+      max-width: calc(200 * var(--u)); max-height: calc(52 * var(--u));
+    }
+    .brand-monogram {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--ink); color: var(--paper);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--serif-zh); font-weight: 700; font-size: calc(24 * var(--u));
+      flex: 0 0 auto;
+    }
+    .brand-name {
+      font-family: var(--serif-zh); font-weight: 700; font-size: calc(23 * var(--u));
+      letter-spacing: .04em; color: var(--ink); line-height: 1.25;
+    }
+    .brand-en {
+      font-family: var(--sans); font-size: calc(12 * var(--u));
+      letter-spacing: .18em; color: var(--muted); text-transform: uppercase; margin-top: 3px;
+    }
+    .header-tag {
+      font-size: calc(13 * var(--u)); font-weight: 600; letter-spacing: .12em;
+      color: var(--accent); background: var(--accent-soft);
+      padding: calc(9 * var(--u)) calc(20 * var(--u)); border-radius: 999px;
+    }
+
+    /* ---- 标题区 ---- */
+    .job-header { margin-top: calc(56 * var(--u)); }
+    .job-meta {
+      display: flex; align-items: center; gap: calc(12 * var(--u)); flex-wrap: wrap;
+      font-size: calc(14 * var(--u)); font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .job-meta .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .job-title {
+      font-family: var(--serif-zh); font-weight: 900; font-size: calc(78 * var(--u));
+      line-height: 1.1; letter-spacing: .01em; margin: calc(22 * var(--u)) 0 0; color: var(--ink);
+    }
+    .job-title .highlight { color: var(--accent); }
+    .job-subtitle {
+      font-family: var(--serif-en); font-style: italic; font-size: calc(28 * var(--u));
+      line-height: 1.4; color: var(--muted); margin: calc(18 * var(--u)) 0 0;
+    }
+    .job-hook {
+      margin-top: calc(30 * var(--u));
+      background: var(--surface); border-radius: 22px;
+      padding: calc(24 * var(--u)) calc(30 * var(--u));
+      font-family: var(--serif-zh); font-weight: 500; font-size: calc(21 * var(--u));
+      line-height: 1.6; color: var(--ink-2);
+      display: flex; gap: calc(16 * var(--u)); align-items: baseline;
+    }
+    .job-hook .hook-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); flex: 0 0 auto; transform: translateY(-2px);
+    }
+    .job-hook strong { color: var(--accent); font-weight: 700; }
+
+    /* ---- 主体：两张并排的面（不是两栏文字） ---- */
+    .body {
+      margin-top: calc(34 * var(--u));
+      display: grid; grid-template-columns: 1fr 1fr; gap: 26px;
+    }
+    .panel {
+      background: var(--surface); border-radius: 26px;
+      padding: calc(32 * var(--u)) calc(30 * var(--u));
+    }
+    .panel.col-full { grid-column: 1 / -1; }
+    .section-label {
+      display: flex; align-items: baseline; gap: calc(10 * var(--u));
+      margin: 0 0 calc(22 * var(--u));
+      font-size: calc(13 * var(--u)); font-weight: 600; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .section-label .num {
+      font-family: var(--serif-en); font-style: italic; font-weight: 400;
+      font-size: calc(20 * var(--u)); letter-spacing: 0; color: var(--accent);
+    }
+
+    .duty-list, .req-list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: calc(20 * var(--u));
+    }
+    .duty-key {
+      display: block; font-family: var(--serif-zh); font-weight: 700;
+      font-size: calc(20 * var(--u)); color: var(--ink); margin-bottom: 4px;
+    }
+    .duty-desc, .req-list li {
+      font-size: calc(17 * var(--u)); line-height: 1.62; color: var(--ink-2);
+    }
+    .req-list li { display: flex; gap: calc(12 * var(--u)); }
+    .req-num {
+      font-family: var(--serif-en); font-style: italic; font-size: calc(17 * var(--u));
+      color: var(--accent); flex: 0 0 auto; min-width: 18px;
+    }
+    .req-list strong { color: var(--ink); font-weight: 700; }
+
+    /* ---- 亮点三栏：三张独立小面 ---- */
+    .salary-block {
+      margin-top: 26px;
+      display: grid; gap: 18px;
+    }
+    .salary-item {
+      background: var(--surface); border-radius: 22px;
+      padding: calc(26 * var(--u)) calc(24 * var(--u)); text-align: center;
+    }
+    .salary-label {
+      font-size: calc(12 * var(--u)); font-weight: 500; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .salary-value {
+      font-family: var(--serif-zh); font-weight: 900; font-size: calc(38 * var(--u));
+      color: var(--accent); line-height: 1.25; margin-top: calc(8 * var(--u));
+    }
+    .salary-value .unit { font-size: calc(17 * var(--u)); font-weight: 500; color: var(--ink-2); }
+    .salary-detail { font-size: calc(14 * var(--u)); color: var(--muted); margin-top: calc(6 * var(--u)); }
+
+    /* ---- 加分项 ---- */
+    .bonus-block {
+      margin-top: 26px; background: var(--bonus-soft); border-radius: 22px;
+      padding: calc(28 * var(--u)) calc(32 * var(--u));
+    }
+    .bonus-block .section-label { color: var(--bonus); }
+    .bonus-block .section-label .num { color: var(--bonus); }
+    .bonus-grid {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--u)) calc(32 * var(--u));
+    }
+    .bonus-grid li {
+      font-size: calc(16 * var(--u)); line-height: 1.5; color: var(--ink-2);
+      display: flex; gap: calc(10 * var(--u));
+    }
+    .bonus-grid li .mark { color: var(--bonus); flex: 0 0 auto; font-size: calc(14 * var(--u)); }
+    .bonus-grid strong { color: var(--bonus); font-weight: 700; }
+
+    /* ---- 请勿投递 ---- */
+    .warn-block {
+      margin-top: 26px; background: var(--warn-soft); border-radius: 22px;
+      padding: calc(26 * var(--u)) calc(32 * var(--u));
+    }
+    .warn-label {
+      font-size: calc(13 * var(--u)); font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--warn); margin: 0 0 calc(14 * var(--u));
+    }
+    .warn-list {
+      list-style: none; padding: 0; margin: 0;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(10 * var(--u)) calc(24 * var(--u));
+    }
+    .warn-list li {
+      font-size: calc(15 * var(--u)); line-height: 1.5; color: var(--ink-2);
+      display: flex; gap: calc(9 * var(--u));
+    }
+    .warn-list li .mark { color: var(--warn); flex: 0 0 auto; font-weight: 700; }
+    .warn-list strong { color: var(--warn); font-weight: 700; }
+
+    /* ---- 底部 ---- */
+    .footer {
+      margin-top: auto; padding-top: calc(44 * var(--u));
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+    .footer-tagline {
+      font-family: var(--serif-zh); font-weight: 700; font-size: calc(21 * var(--u));
+      color: var(--accent); line-height: 1.45;
+    }
+    .footer-slogan { font-size: calc(14 * var(--u)); color: var(--muted); line-height: 1.5; }
+    .footer-cta { display: flex; align-items: center; gap: calc(20 * var(--u)); flex: 0 0 auto; }
+    .cta-qr {
+      width: 148px; height: 148px; background: #fff; border-radius: 20px;
+      padding: 10px; flex: 0 0 auto;
+    }
+    .cta-qr img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .cta-text-block { display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
+    .cta-text {
+      font-family: var(--serif-zh); font-weight: 700; font-size: calc(23 * var(--u));
+      color: var(--ink); margin: 0; line-height: 1.3;
+    }
+    .cta-sub { font-size: calc(15 * var(--u)); color: var(--ink-2); margin: 0; line-height: 1.5; }
+    .cta-contact { font-size: calc(13 * var(--u)); color: var(--muted); letter-spacing: .04em; }
+    .cta-contact .id { color: var(--accent); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="poster" id="{{POSTER_ID}}">
+      <div class="content">
+        <div class="header">
+          <div class="brand">
+            {{LOGO_BLOCK}}
+            <div class="brand-text">
+              <div class="brand-name">{{BRAND_NAME}}</div>
+              {{BRAND_SUB_BLOCK}}
+            </div>
+          </div>
+          {{HEADER_TAG_BLOCK}}
+        </div>
+
+        <div class="job-header">
+          {{JOB_META_BLOCK}}
+          <h1 class="job-title">{{JOB_TITLE_HTML}}</h1>
+          {{JOB_SUBTITLE_BLOCK}}
+          {{JOB_HOOK_BLOCK}}
+        </div>
+
+        {{BODY_BLOCK}}
+
+        <div class="footer">
+          <div class="footer-left">
+            {{FOOT_TAGLINE_BLOCK}}
+            {{FOOT_SLOGAN_BLOCK}}
+          </div>
+          {{CTA_BLOCK}}
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

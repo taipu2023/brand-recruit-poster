@@ -1,0 +1,35 @@
+{
+  "id": "steel",
+  "name": "冷钢 Steel",
+  "description": "冷青强调 + 钢灰纸感。适合高端制造、半导体、装备、汽车——精密、克制、冷静。",
+  "default_for": ["manufacturing"],
+
+  "accent": "#7fb3c8",
+
+  "poster": {
+    "brand_deep": "#1f4e63",
+    "brand": "#2f7c99",
+    "brand_light": "#7fb3c8",
+    "brand_soft": "#eef5f8",
+    "brand_bg": "#f6fafc",
+    "paper": "#f7f9fa",
+    "ink": "#141c22",
+    "ink_2": "#3a4a54",
+    "muted": "#7b8a94",
+    "line_rgb": "20,28,34",
+    "brand_line_rgb": "31,78,99",
+    "gold": "#9a7b1f",
+    "gold_soft": "#fdf8ea",
+    "warn": "#9b2c2c",
+    "warn_bg": "#fff5f5"
+  },
+
+  "poster_notes": {
+    "brand_deep": "机构名、标题高亮词、薪资数值、行动号召——最重的品牌色",
+    "brand": "kicker、标签、序号、边框——中等品牌色",
+    "brand_soft": "Hook 区块底色",
+    "brand_bg": "薪资三栏底色",
+    "gold": "加分项区块（与品牌色区分的第二强调色）",
+    "warn": "请勿投递区块"
+  }
+}

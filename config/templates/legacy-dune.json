@@ -1,0 +1,33 @@
+{
+  "id": "legacy-dune",
+  "name": "暖砂 Dune（旧版）",
+  "description": "早期版本：暖金强调 + 沙丘纸感。固定 1440px 画布，不参与自动排版与 SVG 导出（使用伪元素装饰）。保留是为了兼容旧配置与历史海报。",
+  "file": "assets/templates/legacy-dune.html",
+  "default_for": [],
+  "renderer": "legacy",
+  "autolayout": false,
+  "svg_export": false,
+
+  "design_logic": [
+    "固定 1080×1440 画布，靠脚本估算拦截溢出",
+    "加分项用金色，与品牌色区分",
+    "装饰用 ::before 伪元素，SVG 导出会丢失"
+  ],
+
+  "tokens": {
+    "paper": "#faf6ef",
+    "surface": "#fdf8ee",
+    "ink": "#1f1a14",
+    "ink_2": "#4a4033",
+    "muted": "#8a7f70",
+    "line": "rgba(31,26,20,.10)",
+    "accent": "#b07d22",
+    "accent_soft": "#fbf3e2",
+    "bonus": "#b8860b",
+    "bonus_soft": "#fff8e7",
+    "warn": "#9b2c2c",
+    "warn_soft": "#fff5f5"
+  },
+
+  "note": "本模板的配色实际由 config/themes/*.json 的 poster 段驱动（见 scripts/lib/renderers.py 的 render_legacy），上面的 tokens 仅用于占位与 --list 展示。"
+}

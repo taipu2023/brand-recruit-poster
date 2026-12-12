@@ -1,0 +1,125 @@
+{
+  "_meta": {
+    "description": "岗位数据存档。每条岗位渲染一张 1080×1440 招聘海报。品牌信息（机构名/logo/二维码/宣传语）不在这里，在 brand.json。",
+    "industry": "new-energy",
+    "rules": [
+      "id 唯一，重复 → error",
+      "岗位名（title_prefix + title_highlight + title_suffix）不可为空 → error",
+      "职责与要求不能同时为空 → error",
+      "估算溢出 > 150px → error；0-150px → warning",
+      "默认字数/空洞表述规则 → warning，只提示",
+      "用户确认过的宣传语规则（brand.json tagline.style_rules）→ error",
+      "新增岗位后先跑 python3 scripts/render_recruit.py --check-only"
+    ],
+    "writing_rules": [
+      "每条 ≤24 字，砍掉所有修饰语",
+      "职责用「关键词 + 一行简述」，关键词 2-6 字",
+      "要求用编号列表，核心门槛用 strong 标出",
+      "hook 一行概括：区域 · 门槛 · 权限 · 薪资",
+      "英文副标题意译，不硬译",
+      "不编造 JD 里没有的信息（薪资、福利、团队规模）",
+      "不遗漏 JD 里的关键门槛"
+    ],
+    "blocks_note": "salary / bonus / warn 是可开关区块：enabled=false 或留空即不渲染。非猎头机构可全部关闭。"
+  },
+
+  "jobs": [
+    {
+      "id": "job-pv-mounting-sales",
+      "status": "ready",
+      "header_tag": "HOT · 热招",
+
+      "meta": ["光伏支架 · MOUNTING", "海外 · GLOBAL", "3年+ · SENIOR"],
+
+      "title_prefix": "国际光伏",
+      "title_highlight": "支架",
+      "title_suffix": "销售",
+      "subtitle_en": "Four continents. Your network. Full-cycle ownership.",
+
+      "hook": [
+        { "text": "南美 / 欧洲 / 美国 / 东南亚", "strong": true },
+        { "text": "带资源入场" },
+        { "text": "全流程操盘" },
+        { "text": "20-35K", "strong": true },
+        { "text": "提成不封顶" }
+      ],
+
+      "duties": [
+        { "key": "海外开拓", "desc": "四大区域渠道开发，主导触达到成交全流程" },
+        { "key": "项目交付", "desc": "需求→技术→报价→谈判→签约→回款全保障" },
+        { "key": "市场策略", "desc": "跟踪政策与竞品，输出策略并落地执行" },
+        { "key": "跨部门协同", "desc": "联动产品/技术/财务，确保全链条顺畅" }
+      ],
+
+      "requirements": [
+        { "text": "3年+光伏支架国际销售经验，有成交案例", "strong": "3年+" },
+        { "text": "目标区域有可验证客户资源或渠道关系", "strong": "可验证客户资源" },
+        { "text": "能独立完成开发→谈判→维护全流程", "strong": "开发→谈判→维护" },
+        { "text": "英语工作语言，接受海外出差", "strong": "英语工作语言" }
+      ],
+
+      "salary": {
+        "enabled": true,
+        "items": [
+          { "label": "初中级 · Junior", "value": "9-20", "unit": "K/月", "detail": "五险一金" },
+          { "label": "高级 · Senior", "value": "20-35", "unit": "K/月", "detail": "五险一金" },
+          { "label": "提成 · Commission", "value": "回款", "unit": "×比例", "detail": "不封顶" }
+        ]
+      },
+
+      "bonus": {
+        "enabled": true,
+        "items": [
+          { "text": "任一区域成熟客户网络（附验证名单）", "strong": "成熟客户网络" },
+          { "text": "有稳定的国内外客户、EPC资源积累和人脉", "strong": "EPC资源" },
+          { "text": "熟悉 UL / CE / TUV 认证及清关", "strong": "UL / CE / TUV" },
+          { "text": "可带团队入职", "strong": "可带团队" }
+        ]
+      },
+
+      "warn": {
+        "enabled": true,
+        "items": [
+          { "text": "无光伏支架国际销售成交经验", "strong": "国际销售成交" },
+          { "text": "目标市场无客户积累，靠平台询盘", "strong": "无客户积累" },
+          { "text": "英文无法工作交流", "strong": "无法工作交流" }
+        ]
+      }
+    },
+
+    {
+      "id": "job-storage-pm",
+      "status": "ready",
+      "header_tag": "NEW · 新岗",
+
+      "meta": ["储能系统 · STORAGE", "国内 · CHINA", "5年+ · LEAD"],
+
+      "title_prefix": "储能系统",
+      "title_highlight": "交付",
+      "title_suffix": "经理",
+      "subtitle_en": "From site survey to grid connection, you own it.",
+
+      "hook": [
+        { "text": "工商业储能", "strong": true },
+        { "text": "从方案到并网全程主导" },
+        { "text": "30-45K", "strong": true }
+      ],
+
+      "duties": [
+        { "key": "交付主导", "desc": "勘察→设计→采购→施工→并网，全程节点把控" },
+        { "key": "成本管理", "desc": "预算编制与动态管控，交付毛利目标达成" },
+        { "key": "客户界面", "desc": "对接业主与总包，处理变更与验收争议" }
+      ],
+
+      "requirements": [
+        { "text": "5年+储能或电力工程项目交付经验", "strong": "5年+" },
+        { "text": "独立主导过 10MWh 级以上项目并网", "strong": "10MWh 级以上" },
+        { "text": "熟悉电气一次/二次与并网报装流程", "strong": "并网报装" }
+      ],
+
+      "salary": { "enabled": false },
+      "bonus": { "enabled": false },
+      "warn": { "enabled": false }
+    }
+  ]
+}

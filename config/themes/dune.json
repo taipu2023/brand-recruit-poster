@@ -1,0 +1,35 @@
+{
+  "id": "dune",
+  "name": "暖砂 Dune",
+  "description": "暖金强调 + 沙丘纸感。适合新能源、工程、户外与重资产行业——与阳光、土地、金属的联想一致。",
+  "default_for": ["new-energy", "general"],
+
+  "accent": "#d4a04a",
+
+  "poster": {
+    "brand_deep": "#8a5a17",
+    "brand": "#b07d22",
+    "brand_light": "#d4a04a",
+    "brand_soft": "#fbf3e2",
+    "brand_bg": "#fdf8ee",
+    "paper": "#faf6ef",
+    "ink": "#1f1a14",
+    "ink_2": "#4a4033",
+    "muted": "#8a7f70",
+    "line_rgb": "31,26,20",
+    "brand_line_rgb": "138,90,23",
+    "gold": "#b8860b",
+    "gold_soft": "#fff8e7",
+    "warn": "#9b2c2c",
+    "warn_bg": "#fff5f5"
+  },
+
+  "poster_notes": {
+    "brand_deep": "机构名、标题高亮词、薪资数值、行动号召——最重的品牌色",
+    "brand": "kicker、标签、序号、边框——中等品牌色",
+    "brand_soft": "Hook 区块底色",
+    "brand_bg": "薪资三栏底色",
+    "gold": "加分项区块（与品牌色区分的第二强调色）",
+    "warn": "请勿投递区块"
+  }
+}

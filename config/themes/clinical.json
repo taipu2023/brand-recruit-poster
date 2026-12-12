@@ -1,0 +1,35 @@
+{
+  "id": "clinical",
+  "name": "净白 Clinical",
+  "description": "低饱和青绿 + 洁净留白。适合医疗医药、专业服务、教育——洁净、可信、留白。",
+  "default_for": ["medical"],
+
+  "accent": "#8fbfa8",
+
+  "poster": {
+    "brand_deep": "#2c5c4f",
+    "brand": "#3f8a76",
+    "brand_light": "#8fbfa8",
+    "brand_soft": "#eff7f4",
+    "brand_bg": "#f7fbfa",
+    "paper": "#fbfcfc",
+    "ink": "#16211e",
+    "ink_2": "#3d4d48",
+    "muted": "#7f8f8a",
+    "line_rgb": "22,33,30",
+    "brand_line_rgb": "44,92,79",
+    "gold": "#8f7a2a",
+    "gold_soft": "#fdfaf0",
+    "warn": "#9b2c2c",
+    "warn_bg": "#fff5f5"
+  },
+
+  "poster_notes": {
+    "brand_deep": "机构名、标题高亮词、薪资数值、行动号召——最重的品牌色",
+    "brand": "kicker、标签、序号、边框——中等品牌色",
+    "brand_soft": "Hook 区块底色",
+    "brand_bg": "薪资三栏底色",
+    "gold": "加分项区块（与品牌色区分的第二强调色）",
+    "warn": "请勿投递区块"
+  }
+}

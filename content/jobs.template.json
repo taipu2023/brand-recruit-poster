@@ -1,0 +1,67 @@
+{
+  "_meta": {
+    "description": "岗位数据空模板。复制为 content/jobs.json 后填写。",
+    "industry": "general",
+    "how_to": [
+      "1. 复制本文件为 content/jobs.json",
+      "2. 把 JD 提炼成结构化字段（见 references/recruit-workflow.md）",
+      "3. python3 scripts/render_recruit.py --check-only 校验",
+      "4. python3 scripts/render_recruit.py 出图"
+    ]
+  },
+
+  "jobs": [
+    {
+      "id": "job-YYYYMMDD-slug",
+      "status": "ready",
+
+      "header_tag": "HOT · 热招",
+
+      "meta": ["产品线 · EN", "市场 · EN", "经验 · EN"],
+
+      "title_prefix": "岗位名",
+      "title_highlight": "高亮词",
+      "title_suffix": "后缀",
+      "subtitle_en": "One line of English, translated by meaning.",
+
+      "hook": [
+        { "text": "最强卖点", "strong": true },
+        { "text": "门槛" },
+        { "text": "权限" },
+        { "text": "20-35K", "strong": true }
+      ],
+
+      "duties": [
+        { "key": "关键词", "desc": "一行简述，说清做什么、做到什么程度" },
+        { "key": "关键词", "desc": "一行简述" }
+      ],
+
+      "requirements": [
+        { "text": "核心门槛 + 简述", "strong": "核心门槛" },
+        { "text": "核心门槛 + 简述", "strong": "核心门槛" }
+      ],
+
+      "salary": {
+        "enabled": true,
+        "items": [
+          { "label": "初中级 · Junior", "value": "9-20", "unit": "K/月", "detail": "五险一金" },
+          { "label": "高级 · Senior", "value": "20-35", "unit": "K/月", "detail": "五险一金" }
+        ]
+      },
+
+      "bonus": {
+        "enabled": true,
+        "items": [
+          { "text": "加分项，核心词用 strong 标出", "strong": "核心词" }
+        ]
+      },
+
+      "warn": {
+        "enabled": true,
+        "items": [
+          { "text": "劝退条件，核心词用 strong 标出", "strong": "核心词" }
+        ]
+      }
+    }
+  ]
+}
